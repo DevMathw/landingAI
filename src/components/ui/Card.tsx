@@ -1,0 +1,25 @@
+import { cn } from "@/lib/utils";
+
+interface CardProps {
+  children: React.ReactNode;
+  className?: string;
+  hover?: boolean;
+}
+
+export function Card({ children, className, hover = false }: CardProps) {
+  return (
+    <div
+      className={cn(
+        "rounded-2xl border p-6 transition-all duration-200",
+        hover && "hover:shadow-lg hover:-translate-y-0.5 cursor-pointer",
+        className
+      )}
+      style={{
+        backgroundColor: "var(--bg-card)",
+        borderColor: "var(--border)",
+      }}
+    >
+      {children}
+    </div>
+  );
+}
